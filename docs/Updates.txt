@@ -1,0 +1,95 @@
+This file contains project updates. 
+
+  **Work starting from 04/16/26**
+
+04/16/26 - Wired up the MPU-6050 and worked on integrating it
+04/16/26 - Completed Weekly Deliverable List (Canvas)
+04/17/26 - Weekly advisor meeting completed
+04/17/26 - Successfully created IMU (MPU-6050) code. Reads data and connects to the Nucleo board.
+04/20/26 - Began work on integrating BMP-180
+04/21/26 - Ordered S-Bus Signal Inverter Connection Cable
+04/23/26 - Weekly advisor meeting completed
+04/23/26 - Received a third Nucleo board 
+04/23/26 - Verified MPU-6050 code on another board and sensor
+04/23/26 - Successfully created code that communicates with BMP-180
+04/23/26 - Ordered more HMC5883L and MPU6050 
+04/23/26 - Created code for the magnetometer sensor, but the data was inaccurate. Began researching magnetometer calibration/filtering to receive accurate readings for HMC-5883L
+04/24/26 - Ordered 3x E32-900T20D-V8+TX915-JKD-20 (LoRa Modules)
+04/24/26 - Verified BMP-180 code on another board and sensor
+04/24/26 - Ordered INA219 (Voltage/Current Sensors)
+04/27/26 - Completed Weekly Deliverable #1 (Canvas)
+04/27/26 - Started work on final proposal presentation
+04/29/26 - Completed Proposal PP
+04/29/26 - Completed integrating INA-219 (voltage/current sensor)
+04/30/26 - Established Altium PCB shared project
+05/02/26 - Completed Weekly Deliverable #2 (Canvas)
+05/04/26 - Built prototype board to fuse sensors on 
+05/05/26 - Sensor fusion completed and verified
+05/08/26 - Completed Weekly Deliverable #3 (Canvas)
+05/08/26 - Began schematic design (Altium)
+05/09/26 - Finished designing the power circuit (schematic) for the MCU in Altium
+05/09/26 - Finished MPU-6050 schematic in Altium
+05/13/26 - Finished BMP-180 schematic in Altium
+05/25/26 - Finished MPU schematic in Altium
+05/25/26 - Finished INA-219 schematic in Altium
+06/21/26 - Received LoRa Modules
+05/21/26 - Design change. Moving from an external voltage sensor to a voltage divider to the MCU ADC pin for battery telemetry
+05/22/26 - Madgwick sensor fusion algorithm completed  
+05/27/26 - Version 2 development started 
+05/28/26 - MCU Wired up
+05/28/26 - Battery input + reverse-polarity protection + buck regulator circuit complete (12.6V -> 5V)
+07/01/26 - Found mistakes in design; back to datasheets to verify/improve design and viability 
+07/02/26 - Redesigned the input/power circuit. Had a missing bypass capacitor and updated some of the component values
+07/03/26 - Completed design in Altium.
+       * 3.3V LDO & SUPPORT 
+       * Main MCU Core 
+       * Power Input & 5V Buck converter
+       * I2C SENSORS & POWER MONITOR
+       * RC, TELEMETRY.
+07/03/26 - RC, TELEMETRY, GPS & PERIPHERALS circuit half completed still WIP
+07/17/26 - BMP-280 received to upgrade from BMP-180 
+       (lower noise, on-chip IIR filtering)
+07/17/26 - BMP-280 integration to prototype board commenced 
+07/17/26 - BMP-280 integrated into Altium schematic, replacing BMP-180
+07/19/26 - Connectors added for RX, GPS, LoRa socket, 4x ESC.
+07/30/26 - BMP-280 Integrated into prototype breadboard and receiving data 
+07/31/26 - LoRa modules communicated successfully using Chirp Spread Spectrum (CSS) (using CSS for jamming mitigation)
+08/22/26 - Reworked USB-C and Power supply circuit 
+08/26/26 - Back to School
+09/01/26 - Updated README to reflect current updates to the project
+09/03/26 - Finishing up revision 3. Still need external connections wired up. (Headers, USB-C, and such)
+09/04/26 - Had a Zoom meeting to establish project next steps
+09/10/26 - First in-person meeting for fall semester with advisor 
+09/10/26 - Uploaded v1 & v2 circuit schematics + Altium 
+09/10/26 - Project brief & status report started
+09/10/26 - Circuit v3 completed and working on validation 
+09/14/26 - Project brief PowerPoint finished
+09/17/26 - ERC passed 
+09/18/26 - Began EasyEDA project import to be sent off to manufacturing (JLCPCB)09/18/26 - 
+           Finished EasyEDA parts sourcing for STM and battery input schdoc
+09/24/26 - Updated schematic v3.1, cleaned up, and passed ERC
+09/29/26 - Gantt chart updated and uploaded 
+10/08/26 - Completed Draft Project Brief/Report 2 on Canvas
+10/10/26 - Schematic sent to PCBway (EST 10/21/26)
+10/13/26 - Began working on midterm, aka Brief & Demo Presentation 
+10/15/26 - Finished and submitted midterm Project Report and Design Checklist 
+10/20/26 - Made a live demo and PowerPoint presentations
+10/20/26 - Board sent to manufacturing 
+10/27/26 - Final presentation PowerPoint started
+10/27/26 - Edits to midterm project report started for final report submission
+10/29/26 - Breadboard motion test #1 logged (rest -> hand motion -> rest). Roll noise at rest 0.08 deg, roll back within 0.13 deg, yaw drift ~7 deg/min (no valid magnetometer)
+10/30/26 - Breadboard test #2: four hand-marked 90 deg turns totaled 366 deg (rough check). Compass and barometer read zeros on old firmware; re-test pending
+10/30/26 - Final report draft completed in IEEE format (64 pages)
+11/02/26 - Outside review of the report completed; list of fixes created
+11/03/26 - Design review found the 0.1 ohm shunt resistor (R_SHUNT) missing from the PCB layout. Revision requested from PCBWay
+11/03/26 - SBUS / PID / motor mixer bench firmware written for the Nucleo
+11/05/26 - PCB order placed and paid at PCBWay (1 assembled board; $174.02 before shipping; 15-18 day lead time)
+11/09/26 - Final presentation rebuilt in the Morgan State ECE template
+11/10/26 - Flashed bench firmware. SBUS receiver input working (R8FM -> 74LS04 inverter -> PA10). Arm switch set to CH7
+11/10/26 - MPU-6050 stopped answering on I2C on breadboard #2. Added I2C bus recovery and IMU-fail disarm to firmware
+11/10/26 - PID viewer updated (motor display, IMU status, simulated motion mode)
+11/11/26 - MPU-6050 working again on the breadboard. 3D drone view added to the viewer
+11/11/26 - Final presentation slides revised; animation clips created for the deck
+11/12/26 - ESCs wired to the Nucleo (PC6-PC9). Controller arms and spins all four motors from the transmitter on the bench
+11/12/26 - Bench demo video recorded and edited (viewer + drone side by side)
+11/12/26 - Presentation dry run prepared

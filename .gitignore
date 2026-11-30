@@ -1,0 +1,25 @@
+# STM32CubeIDE / build output
+Debug/
+Release/
+*.o
+*.d
+*.elf
+*.map
+*.su
+*.cyclo
+.settings/
+
+# Altium
+History/
+__Previews/
+*.PcbDocPreview
+*.SchDocPreview
+Project Logs*/
+Project Outputs*/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/

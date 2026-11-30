@@ -1,0 +1,130 @@
+# INA219 Current & Voltage Sensor — STM32 Nucleo F446RE
+
+A bare-metal STM32 HAL project that interfaces an **INA219 DC current/voltage sensor** with a **NUCLEO-F446RE** development board over I2C, streaming live power measurements to a serial terminal.
+
+---
+
+## Hardware
+
+| Component | Details |
+|---|---|
+| Microcontroller | STM32F446RETx — NUCLEO-F446RE |
+| Sensor | INA219 DC Current/Voltage Sensor Breakout |
+| Shunt Resistor | 0.1Ω (onboard R100) |
+| Test Load | 100Ω resistor |
+| IDE | STM32CubeIDE 2.1.0 |
+| HAL | STM32CubeMX-generated HAL drivers |
+
+---
+
+## Wiring
+
+### I2C (Sensor ↔ Nucleo)
+
+| INA219 Pin | Nucleo Pin | Connector |
+|---|---|---|
+| VCC | 3.3V | CN5 |
+| GND | GND | CN5 |
+| SDA | PB9 (SDA/D14) | CN5 Pin 9 |
+| SCL | PB8 (SCL/D15) | CN5 Pin 10 |
+| A0 | GND | — |
+| A1 | GND | — |
+
+> A0 and A1 tied to GND sets the I2C address to **0x40**
+
+### Load Circuit (Power Measurement)
+
+```
+PSU(+) ──→ VIN+ [screw terminal]
+           VIN- [screw terminal] ──→ 100Ω ──→ PSU(-)
+                                                  │
+                                             Nucleo GND
+```
+
+> PSU(-) must share a common ground with the Nucleo for accurate readings.
+
+---
+
+## CubeMX Configuration
+
+| Peripheral | Setting |
+|---|---|
+| I2C1 | Fast Mode, 400 kHz, 7-bit addressing |
+| USART2 | Async, 115200 baud, 8N1 |
+
+---
+
+## Serial Terminal Output
+
+Connect to the ST-Link virtual COM port at **115200 baud**.
+
+```
+=== INA219 Monitor ===
+INA219 OK. Reading...
+
+[   1]  V=5.004V  Shunt=0.0050V  I=0.0500A  P=0.2500W
+[   2]  V=5.004V  Shunt=0.0050V  I=0.0500A  P=0.2500W
+[   3]  V=5.004V  Shunt=0.0050V  I=0.0500A  P=0.2500W
+```
+
+Samples print every **500ms**.
+
+---
+
+## Calibration
+
+The INA219 calibration is set for a **0.1Ω shunt resistor**:
+
+```
+Current_LSB = 0.0001 A/bit  (100 µA per LSB)
+Cal = 0.04096 / (Current_LSB × R_shunt)
+    = 0.04096 / (0.0001 × 0.1) = 4096
+```
+
+Current and power are derived directly from the shunt voltage measurement:
+
+```c
+current_A = (shunt_V) / R_shunt;
+power_W   = voltage_V * current_A;
+```
+
+---
+
+## Build Instructions
+
+1. Clone the repo and open in **STM32CubeIDE**
+2. Build: `Ctrl+B`
+3. Flash: `F11`
+4. Open serial terminal on the ST-Link COM port at **115200 baud**
+5. Press the **black RESET button** on the Nucleo to restart output
+
+### Required Linker Flag
+
+In *Project → Properties → C/C++ Build → Settings → MCU GCC Linker → Miscellaneous*, add:
+
+```
+-u _printf_float
+```
+
+This enables float support with `nano.specs`.
+
+---
+
+## Project Structure
+
+```
+INA-219/
+├── Core/
+│   ├── Src/
+│   │   └── main.c        # INA219 driver + main application
+│   └── Inc/
+│       └── main.h
+├── Drivers/              # STM32 HAL drivers (CubeMX generated)
+└── STM32CubeIDE/         # IDE project files
+```
+
+---
+
+## License
+
+This project is provided as-is for educational and demonstration purposes.

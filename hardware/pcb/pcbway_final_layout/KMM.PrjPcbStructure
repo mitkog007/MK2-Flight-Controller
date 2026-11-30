@@ -1,0 +1,8 @@
+Record=TopLevelDocument|FileName=Battery Input, Protection, 5.2V Buck.schdoc|SheetNumber=1
+Record=NoMainPathDocument|SourceDocument=Battery Input, Protection, 5.2V Buck.schdoc|FileName=EXTERNAL CONNECTORS.schdoc|SheetNumber=2
+Record=NoMainPathDocument|SourceDocument=Battery Input, Protection, 5.2V Buck.schdoc|FileName=I2C Sensors A- IMU and Magnetometer.schdoc|SheetNumber=3
+Record=NoMainPathDocument|SourceDocument=Battery Input, Protection, 5.2V Buck.schdoc|FileName=I2C SENSORS B - BAROMETER, CURRENT MONITOR, BATTERY SENSE.schdoc|SheetNumber=4
+Record=NoMainPathDocument|SourceDocument=Battery Input, Protection, 5.2V Buck.schdoc|FileName=MCU Support Circuit.schdoc|SheetNumber=5
+Record=NoMainPathDocument|SourceDocument=Battery Input, Protection, 5.2V Buck.schdoc|FileName=RC INPUT, STATUS LED, SWD HEADER.schdoc|SheetNumber=6
+Record=NoMainPathDocument|SourceDocument=Battery Input, Protection, 5.2V Buck.schdoc|FileName=STM32F446RET6 Core.schdoc|SheetNumber=7
+Record=NoMainPathDocument|SourceDocument=Battery Input, Protection, 5.2V Buck.schdoc|FileName=USB-C (Power + DFU), Diode-OR, 3.3V LDO.schdoc|SheetNumber=8
