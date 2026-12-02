@@ -8,7 +8,7 @@
 
 Senior Design Project (EEGR 490/491) · Clarence M. Mitchell, Jr. School of Engineering · Morgan State University · Fall 2026
 
-**Team:** Mitko Georgiev · Khalil Mallory · Kaleb Yacob
+**Team:** Mitko Georgiev · Khalil Mallory · Kaleb Yacob | 
 **Advisor:** Dr. Idris Somoye · **Mentor:** Mr. Lewis
 
 📄 **[Read the final report (PDF)](docs/final_submission/MK2_Final_Report.pdf)** · 📊 [Final presentation (PDF)](docs/final_submission/MK2_Final_Presentation.pdf)
